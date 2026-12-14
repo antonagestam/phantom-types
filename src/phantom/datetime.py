@@ -11,6 +11,10 @@ You can install python-dateutil by using the ``[dateutil]`` or ``[all]`` extras.
 from __future__ import annotations
 
 import datetime
+import sys
+from typing import TYPE_CHECKING
+from typing import SupportsIndex
+from typing import overload
 
 from . import Phantom
 from . import _hypothesis
@@ -68,6 +72,147 @@ class TZAware(datetime.datetime, Phantom, predicate=is_tz_aware):
     # attribute to not include None.
     tzinfo: datetime.tzinfo
 
+    if TYPE_CHECKING:
+
+        @overload  # type: ignore[override]
+        def replace(
+            self,
+            year: SupportsIndex = ...,
+            month: SupportsIndex = ...,
+            day: SupportsIndex = ...,
+            hour: SupportsIndex = ...,
+            minute: SupportsIndex = ...,
+            second: SupportsIndex = ...,
+            microsecond: SupportsIndex = ...,
+            *,
+            tzinfo: None,
+            fold: int = ...,
+        ) -> TZNaive: ...
+
+        @overload
+        def replace(
+            self,
+            year: SupportsIndex,
+            month: SupportsIndex,
+            day: SupportsIndex,
+            hour: SupportsIndex,
+            minute: SupportsIndex,
+            second: SupportsIndex,
+            microsecond: SupportsIndex,
+            tzinfo: None,
+            *,
+            fold: int = ...,
+        ) -> TZNaive: ...
+
+        @overload
+        def replace(
+            self,
+            year: SupportsIndex = ...,
+            month: SupportsIndex = ...,
+            day: SupportsIndex = ...,
+            hour: SupportsIndex = ...,
+            minute: SupportsIndex = ...,
+            second: SupportsIndex = ...,
+            microsecond: SupportsIndex = ...,
+            tzinfo: datetime.tzinfo = ...,
+            *,
+            fold: int = ...,
+        ) -> TZAware: ...
+
+        @overload
+        def replace(
+            self,
+            year: SupportsIndex = ...,
+            month: SupportsIndex = ...,
+            day: SupportsIndex = ...,
+            hour: SupportsIndex = ...,
+            minute: SupportsIndex = ...,
+            second: SupportsIndex = ...,
+            microsecond: SupportsIndex = ...,
+            tzinfo: datetime.tzinfo | None = ...,
+            *,
+            fold: int = ...,
+        ) -> TZAware | TZNaive: ...
+
+        def replace(
+            self,
+            year: SupportsIndex = ...,
+            month: SupportsIndex = ...,
+            day: SupportsIndex = ...,
+            hour: SupportsIndex = ...,
+            minute: SupportsIndex = ...,
+            second: SupportsIndex = ...,
+            microsecond: SupportsIndex = ...,
+            tzinfo: datetime.tzinfo | None = ...,
+            *,
+            fold: int = ...,
+        ) -> TZAware | TZNaive: ...
+
+        if sys.version_info >= (3, 13):
+
+            @overload  # type: ignore[override]
+            def __replace__(
+                self,
+                /,
+                *,
+                year: SupportsIndex = ...,
+                month: SupportsIndex = ...,
+                day: SupportsIndex = ...,
+                hour: SupportsIndex = ...,
+                minute: SupportsIndex = ...,
+                second: SupportsIndex = ...,
+                microsecond: SupportsIndex = ...,
+                tzinfo: None,
+                fold: int = ...,
+            ) -> TZNaive: ...
+
+            @overload
+            def __replace__(
+                self,
+                /,
+                *,
+                year: SupportsIndex = ...,
+                month: SupportsIndex = ...,
+                day: SupportsIndex = ...,
+                hour: SupportsIndex = ...,
+                minute: SupportsIndex = ...,
+                second: SupportsIndex = ...,
+                microsecond: SupportsIndex = ...,
+                tzinfo: datetime.tzinfo = ...,
+                fold: int = ...,
+            ) -> TZAware: ...
+
+            @overload
+            def __replace__(
+                self,
+                /,
+                *,
+                year: SupportsIndex = ...,
+                month: SupportsIndex = ...,
+                day: SupportsIndex = ...,
+                hour: SupportsIndex = ...,
+                minute: SupportsIndex = ...,
+                second: SupportsIndex = ...,
+                microsecond: SupportsIndex = ...,
+                tzinfo: datetime.tzinfo | None = ...,
+                fold: int = ...,
+            ) -> TZAware | TZNaive: ...
+
+            def __replace__(
+                self,
+                /,
+                *,
+                year: SupportsIndex = ...,
+                month: SupportsIndex = ...,
+                day: SupportsIndex = ...,
+                hour: SupportsIndex = ...,
+                minute: SupportsIndex = ...,
+                second: SupportsIndex = ...,
+                microsecond: SupportsIndex = ...,
+                tzinfo: datetime.tzinfo | None = ...,
+                fold: int = ...,
+            ) -> TZAware | TZNaive: ...
+
     @classmethod
     def parse(cls, instance: object) -> TZAware:
         return super().parse(parse_datetime(instance))
@@ -94,6 +239,147 @@ class TZNaive(datetime.datetime, Phantom, predicate=is_tz_naive):
     >>> isinstance(datetime.datetime.now(tz=datetime.timezone.utc), TZNaive)
     False
     """
+
+    if TYPE_CHECKING:
+
+        @overload  # type: ignore[override]
+        def replace(
+            self,
+            year: SupportsIndex = ...,
+            month: SupportsIndex = ...,
+            day: SupportsIndex = ...,
+            hour: SupportsIndex = ...,
+            minute: SupportsIndex = ...,
+            second: SupportsIndex = ...,
+            microsecond: SupportsIndex = ...,
+            *,
+            tzinfo: datetime.tzinfo,
+            fold: int = ...,
+        ) -> TZAware: ...
+
+        @overload
+        def replace(
+            self,
+            year: SupportsIndex,
+            month: SupportsIndex,
+            day: SupportsIndex,
+            hour: SupportsIndex,
+            minute: SupportsIndex,
+            second: SupportsIndex,
+            microsecond: SupportsIndex,
+            tzinfo: datetime.tzinfo,
+            *,
+            fold: int = ...,
+        ) -> TZAware: ...
+
+        @overload
+        def replace(
+            self,
+            year: SupportsIndex = ...,
+            month: SupportsIndex = ...,
+            day: SupportsIndex = ...,
+            hour: SupportsIndex = ...,
+            minute: SupportsIndex = ...,
+            second: SupportsIndex = ...,
+            microsecond: SupportsIndex = ...,
+            tzinfo: None = ...,
+            *,
+            fold: int = ...,
+        ) -> TZNaive: ...
+
+        @overload
+        def replace(
+            self,
+            year: SupportsIndex = ...,
+            month: SupportsIndex = ...,
+            day: SupportsIndex = ...,
+            hour: SupportsIndex = ...,
+            minute: SupportsIndex = ...,
+            second: SupportsIndex = ...,
+            microsecond: SupportsIndex = ...,
+            tzinfo: datetime.tzinfo | None = ...,
+            *,
+            fold: int = ...,
+        ) -> TZAware | TZNaive: ...
+
+        def replace(
+            self,
+            year: SupportsIndex = ...,
+            month: SupportsIndex = ...,
+            day: SupportsIndex = ...,
+            hour: SupportsIndex = ...,
+            minute: SupportsIndex = ...,
+            second: SupportsIndex = ...,
+            microsecond: SupportsIndex = ...,
+            tzinfo: datetime.tzinfo | None = ...,
+            *,
+            fold: int = ...,
+        ) -> TZAware | TZNaive: ...
+
+        if sys.version_info >= (3, 13):
+
+            @overload  # type: ignore[override]
+            def __replace__(
+                self,
+                /,
+                *,
+                year: SupportsIndex = ...,
+                month: SupportsIndex = ...,
+                day: SupportsIndex = ...,
+                hour: SupportsIndex = ...,
+                minute: SupportsIndex = ...,
+                second: SupportsIndex = ...,
+                microsecond: SupportsIndex = ...,
+                tzinfo: datetime.tzinfo,
+                fold: int = ...,
+            ) -> TZAware: ...
+
+            @overload
+            def __replace__(
+                self,
+                /,
+                *,
+                year: SupportsIndex = ...,
+                month: SupportsIndex = ...,
+                day: SupportsIndex = ...,
+                hour: SupportsIndex = ...,
+                minute: SupportsIndex = ...,
+                second: SupportsIndex = ...,
+                microsecond: SupportsIndex = ...,
+                tzinfo: None = ...,
+                fold: int = ...,
+            ) -> TZNaive: ...
+
+            @overload
+            def __replace__(
+                self,
+                /,
+                *,
+                year: SupportsIndex = ...,
+                month: SupportsIndex = ...,
+                day: SupportsIndex = ...,
+                hour: SupportsIndex = ...,
+                minute: SupportsIndex = ...,
+                second: SupportsIndex = ...,
+                microsecond: SupportsIndex = ...,
+                tzinfo: datetime.tzinfo | None = ...,
+                fold: int = ...,
+            ) -> TZAware | TZNaive: ...
+
+            def __replace__(
+                self,
+                /,
+                *,
+                year: SupportsIndex = ...,
+                month: SupportsIndex = ...,
+                day: SupportsIndex = ...,
+                hour: SupportsIndex = ...,
+                minute: SupportsIndex = ...,
+                second: SupportsIndex = ...,
+                microsecond: SupportsIndex = ...,
+                tzinfo: datetime.tzinfo | None = ...,
+                fold: int = ...,
+            ) -> TZAware | TZNaive: ...
 
     @classmethod
     def parse(cls, instance: object) -> TZNaive:
