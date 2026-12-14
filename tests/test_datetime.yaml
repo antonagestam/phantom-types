@@ -39,3 +39,29 @@
 
     reveal_type(aware.month) # N: Revealed type is "int"
     reveal_type(naive.month) # N: Revealed type is "int"
+- case: tz_aware_replace_preserves_or_updates_awareness
+  main: |
+    import datetime
+    from phantom.datetime import TZAware, TZNaive
+
+    aware = TZAware.parse(datetime.datetime.now(tz=datetime.timezone.utc))
+    maybe_tz: datetime.tzinfo | None = None
+
+    reveal_type(aware.replace(year=2025)) # N: Revealed type is "phantom.datetime.TZAware"
+    reveal_type(aware.replace(tzinfo=datetime.timezone.utc)) # N: Revealed type is "phantom.datetime.TZAware"
+    reveal_type(aware.replace(tzinfo=None)) # N: Revealed type is "phantom.datetime.TZNaive"
+    reveal_type(aware.replace(2025, 1, 1, 0, 0, 0, 0, None)) # N: Revealed type is "phantom.datetime.TZNaive"
+    reveal_type(aware.replace(tzinfo=maybe_tz)) # N: Revealed type is "phantom.datetime.TZAware | phantom.datetime.TZNaive"
+- case: tz_naive_replace_preserves_or_updates_awareness
+  main: |
+    import datetime
+    from phantom.datetime import TZAware, TZNaive
+
+    naive = TZNaive.parse(datetime.datetime.now())
+    maybe_tz: datetime.tzinfo | None = None
+
+    reveal_type(naive.replace(year=2025)) # N: Revealed type is "phantom.datetime.TZNaive"
+    reveal_type(naive.replace(tzinfo=None)) # N: Revealed type is "phantom.datetime.TZNaive"
+    reveal_type(naive.replace(tzinfo=datetime.timezone.utc)) # N: Revealed type is "phantom.datetime.TZAware"
+    reveal_type(naive.replace(2025, 1, 1, 0, 0, 0, 0, datetime.timezone.utc)) # N: Revealed type is "phantom.datetime.TZAware"
+    reveal_type(naive.replace(tzinfo=maybe_tz)) # N: Revealed type is "phantom.datetime.TZAware | phantom.datetime.TZNaive"
